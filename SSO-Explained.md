@@ -85,4 +85,4 @@ In keycloak terms the III (Identity Instance ID) is a prefix added to a Clients'
 
 Here is a screenshot from Keycloak UI displaying the set of Clients:
 
-
+[[images/keycloak_clients.png]]
