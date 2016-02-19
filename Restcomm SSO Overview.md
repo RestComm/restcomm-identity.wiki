@@ -1,12 +1,18 @@
-# SSO Explained
+# Restcomm SSO Overview
 
-### 1. What is keycloak  ?
+*Restcomm SSO* is the term we use for the *Restcomm Oauth extension and the integration with Keycloak authorization server*. It's not 100 % accurate it saves a lot of time while typing or speaking :-).
 
-Keycloak is a system that secures web applications. It consists of the *authorization server* (AS) and the adapter. AS is where realm, user and role information is saved. The adapter is a set of tools that is installed within the web application and secure it, i.e. help it implement various aspects of OAuth2 and OpenID Connect protocols.
+### What is keycloak  ?
+
+Keycloak is a system that secures web applications. It consists of the *authorization server* (AS) and the adapter. AS is where realm, user and role information is saved. The adapter is a set of libraries that is installed within the web application and secure it, i.e. help it implement various aspects of OAuth2 and OpenID Connect protocols.
 
 Although keycloak supports several security constructs, we use it to protect two types of applications. REST applications and UI (javascript) applications.
 
-### 2. The theory - how does this work ?
+Management of the authorization server is done either through the Keycloak UI or by using the Keycloak Admin REST API.
+
+Technically keycloak is a web application running on wildfly.
+
+### The theory - how does this work ?
 
 #### Clients
 
@@ -41,7 +47,7 @@ Manual customization is usually done as follows:
 * Validation makes sure the digital signature is valid and extracts user and role information from the header (token). That's why we need to configure the public key of the realm.
 * Further checks and filtering can be applied using roles and username extracted. In Restcomm jargon, this is the *Endpoint:secure()* imlpementation.
 
-#### How are UI, javascript applications (like AdminUI) secured ?
+#### How are UI/javascript applications (like AdminUI) secured ?
 
 The principles are the same as with REST applications. The implementation is somewhat difference of course and i would say, harder. The adapter is a .js file, adapter configuration is downloaded over http. Other than that:
 
@@ -59,9 +65,9 @@ Secured applications will reject any request that does not carry valid auth toke
 * A lot of redirecting is going around. Typicall from the application to the auth server, from the auth server to a login page and back to the application, but this time carrying a token (or rougly sth that will be exchanged for one...you get the idea).
 * Allows the auth server to delegate authentication to another external auth server like accounts.google.com. Interesting and valuable trust constructs can be built that way. Note that this chaining is *trasnaparent* to the Client application. So it's just a matter of configuring Keycloak to do the dirty work.
 
-### 4. The conventions - SSO Restcomm extension
+### The conventions - how Restcomm uses it ?
 
-In keycloak terms, four Restcomm applications are secured, each one as a separate Client.
+In keycloak terms, four Restcomm applications are secured, each one consists a separate Client.
 
 * Restcomm REST API
 * Admin UI
@@ -83,6 +89,65 @@ In keycloak terms the III (Identity Instance ID) is a prefix added to a Clients'
  * 0cfea92c-restcomm-rvd-rest
  * 0cfea92c-restcomm-rvd-ui
 
-Here is a screenshot from Keycloak UI displaying the set of Clients:
+Here is a screenshot of Keycloak UI displaying the set of Clients:
 
 [[images/keycloak_clients.png]]
+
+And this is another screenshot of Keycloak UI displaying the details of xxxx-restcomm-rest Client:
+
+[[images/restcomm_rest_client_details.png]]
+
+The rest of the restcomm applications have their own.
+
+#### Identity Instance registration
+
+In order to secure a restcomm instance two things should happen:
+
+* Create the respective Identity Instance at the keycloak side.
+* Configure keycloak adapters in each secured application to point to the respective Client of the new Identity Instance.
+
+This first task is called *instance registration* and involves use of the keycloak Admin REST API to provision all the required entities i.e Clients and Client-specific roles.
+
+The second task involves modifying restcomm configuration stored in DB or the filesystem. The actual adapter configuration is then dynamically generated from it.
+
+#### Identity Proxy
+
+Restcomm does not access keycloak REST API directly. Instead a middleman was employed to do the dirty work and add a level of abstraction and flexibility. That's the Identity Proxy, a required part of the SSO extension. It's mission to offer an easy to use rest API for Restcomm to work with.
+
+Technically, Identity Proxy is a REST web application installed inside keycloak. Thoughts have been made to add a UI to it and move additinal operations there.
+
+**Operations**
+
+* Instance registration
+* User creation / removal
+
+#### User migration
+
+[...]
+
+### Implementation
+
+#### New hybrid security model
+
+A hybrid security model has been implemented. Both requests either carrying keycloak-issued tokens or carrying legacy restcomm auth_tokens can be authorized. The first type of requests is validated using the keycloak adapter utilities. The second is simply checked against the values stored in the database.
+
+#### Securing a Restcomm endpoint
+
+Access control is done programmatically at the application level. No hidden Request filters or web.xml configuration is in place. A new level has been added to the \*Endpoint class hierarchy that takes control of that. Here is how this goes:
+
+* Any \*Endpoint class that needs to apply security restrictions extends *SecuredEndpoint*.
+* Request arriving to secured endpoints will first be scanned for any type of credentials, tokens etc. and UserIdentityContext will be created based of them.
+* SecuredEndpont::secure(role) method now takes into account the new security model, maps users to accounts and does all sorts of stuff to reach an authorization decision.
+* Actual endpoints can only rely on secure(role) method and some of its variation to protect operations. Futher access to the UserIdentityContext is possible.
+
+#### Singletons
+
+[...]
+
+#### Utility classes
+
+[...]
+
+### Configuration
+
+[...]
