@@ -58,14 +58,14 @@ The principles are the same as with REST applications. The implementation is som
 
 #### Central login
 
-Secured applications will reject any request that does not carry valid auth tokens and redirect the user to the Auth Server. It's the job of the latter to authenticate users and issue tokens. That has the following good or bad consequenses:
+Secured applications will reject any request that does not carry valid auth tokens and redirect the user to the Authorization Server. It's the job of the latter to authenticate users and issue tokens. That has the following good or bad consequences:
 
 * No *login* functionality is included in the Client applications.
 * No credentials, roles and sensitive information are stored in Client applications (e.g. Restcomm DB).
-* A lot of redirecting is going around. Typicall from the application to the auth server, from the auth server to a login page and back to the application, but this time carrying a token (or rougly sth that will be exchanged for one...you get the idea).
+* A lot of redirecting is going around. Typically from the application to the auth server, from the auth server to a login page and back to the application, but this time carrying a token (or rougly sth that will be exchanged for one...you get the idea).
 * Allows the auth server to delegate authentication to another external auth server like accounts.google.com. Interesting and valuable trust constructs can be built that way. Note that this chaining is *trasnaparent* to the Client application. So it's just a matter of configuring Keycloak to do the dirty work.
 
-### The conventions - how Restcomm uses it ?
+### The conventions - how Restcomm uses keycloak ?
 
 In keycloak terms, four Restcomm applications are secured, each one consists a separate Client.
 
@@ -78,11 +78,11 @@ SIP connectors or any non-HTTP protocols used do not fall in this categories and
 
 #### Identity Instances
 
-Although, from keycloak's point of view these applications are separate entities, there is obviously something that binds the together: they belong to the same *Restcomm instance* (Indeed, the term is still fuzzy. Maybe the term *organization* is better). All these applications deal with a single logical set of resource, numbers, applications etc. Thus, a unique identifier was born and assigned to them (the set of applications):
+Although, from keycloak's point of view these applications are separate entities, there is obviously something that binds the together: they belong to the same *Restcomm instance* (Indeed, the term is still fuzzy. Maybe the term *organization* would be better). All these applications deal with a single logical set of resource, numbers, applications etc. Thus, a unique identifier was born and assigned to them (the set of applications):
 
 it's the **Identity Instance ID**. For example: 0cfea92c
 
-In keycloak terms the III (Identity Instance ID) is a prefix added to a Clients' name. For example, for identity instance 0cfea92c the following Clients would be needed:
+In keycloak terms Identity Instance ID is a prefix added to a Clients' name. For example, for identity instance 0cfea92c the following Clients would be needed:
 
  * 0cfea92c-restcomm-rest
  * 0cfea92c-restcomm-ui
@@ -110,6 +110,36 @@ This first task is called *instance registration* and involves use of the keyclo
 
 The second task involves modifying restcomm configuration stored in DB or the filesystem. The actual adapter configuration is then dynamically generated from it.
 
+#### Account / User linking
+
+Access control in Restcomm was implemented around the *Account* notion. An account was the central entity that was owner of most resources in Restcomm, typically by using the AccountSid as a foreign key in the respective resource. In addition, roles and credentials were stored in the Account entity.
+
+Keycloak on the other hand is built upon the *User* notion. Users are the entities that provide access to physical persons that know their credentials. Users are assigned roles, are having tokens issues on their name etc.
+
+A new convention that maps an *Account* to a *User* has been adopted that is called **linking**. In practice, an account of a registered instance is *linked* to a user U if the *email* attribute of the account contains the *username* of a keycloak user U.
+
+For a linked user to actually be granted access to an Restcomm instance there is an additional step needed in keycloak. The linked user entity should be assigned the client-specific roles that permit access to the set of Client of the instance. This is handled transparently by the Identity Proxy. There is more info on Identity Proxy bellow.
+
+Two new REST methods have been added to handle explicit linking and unlinking of Accounts to Users:
+
+##### POST Accounts/{accountSid}/operations/link
+[accountSid, username, create (true/false), friendly_name, password]
+
+##### DELETE Accounts/{accountSid}/operations/link
+[accountSid]
+
+**Consinderations**
+
+The following aspects are still under thought and any feedback appreciated:
+
+* Having an operational Account linked to a keycloak user is a two step process involving two REST API calls. The Account should be created first and then linked to the keycloak user.
+* An attempt to link an Account to a non-existing user may occur. In this case the the user is created.
+* If the user is already is created, it is added the roles required to access the instance. This operation is called an **invite**.
+
+#### User migration
+
+When a restcomm instance is registered with an Authorization Server existing Restcomm accounts are migrated.
+
 #### Identity Proxy
 
 Restcomm does not access keycloak REST API directly. Instead a middleman was employed to do the dirty work and add a level of abstraction and flexibility. That's the Identity Proxy, a required part of the SSO extension. It's mission to offer an easy to use rest API for Restcomm to work with.
@@ -120,10 +150,6 @@ Technically, Identity Proxy is a REST web application installed inside keycloak.
 
 * Instance registration
 * User creation / removal
-
-#### User migration
-
-[...]
 
 ### Implementation
 
@@ -150,4 +176,77 @@ Access control is done programmatically at the application level. No hidden Requ
 
 ### Configuration
 
+A number of configuration options have been introduced to tune Restcomm's operation. Most of additions regard restcomm.xml but there is also a new DB-based configuration utility that can store configuration to restcomm_configuration table using a key-value approach.
+
+#### restcomm.xml
+
+Here is a sample restcomm.xml snippet for an Restcomm instance that is secured by identity.restcomm.com:
+
+```
+<identity>
+  <headless>false</headless>
+  <auth-server-base-url>https://identity.restcomm.com</auth-server-base-url>
+  <realm-public-key>MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCrVrCuTtArbgaZzL1hvh0xtL5mc7o0NqPVnYXkLvgcwiC3BjLGw1tGEGoJaXDuSaRllobm53JBhjx33UNv+5z/UMG4kytBWxheNVKnL6GgqlNabMaFfPLPCF8kAgKnsi79NMo+n6KnSY8YeUmec/p2vjO2NjsSAVcWEQMVhJ31LwIDAQAB</realm-public-key>
+  <migration>
+    <method>startup</method>
+    <username>administrator@company.com</username>
+    <password>RestComm</password>
+    <invite-existing-users>true</invite-existing-users>
+    <admin-account-sid>ACae6e420f425248d6a26948c17a9e2acf</admin-account-sid>
+    <redirect-uris></redirect-uris>
+    <!-- <instance-id>xxx</instance-id> -->
+  </migration>
+</identity>
+```
+
+###### idenity/**headless**
+
+Toggle headless mode operation.
+* 'true' - operate Restcomm without Authorization server and no AdminUI or RVD functionality
+* 'false' (default) - use keycloak authorization server and support for AdminUI and RVD
+
+##### identity/migration/**method**
+
+Migration method to use:
+* startup: do the migration/registration when the instance starts from the Bootstrapper class.
+* ui: trigger the migration/registration from the AdminUI
+
+##### identity/migration/**username** & password
+
+Creadentials keycloak user that will carry out the instance registration. The same user will become the instance administrator and linked to admin account defined below. This user should exist.
+
+##### identity/migration/**invite-existing-users**
+
+Determines whether existing keycloak users be granted access to this instance (invited) or not. If set to 'false' only newly created users will have access
+
+##### identity/migration/**admin-account-sid**
+
+Restcomm account that will become Administrator when instance is registered. if not provided, no Restcomm account will be linked to the user that does the migration.
+
+##### identity/migration/**redirect-uris**
+
+Url base that will be allowed to redirect to when going through the oauth workflow. Typically, the base (scheme://host:port) of the url used for accessing AdminUI or RVD in your premises should be ok.
+
+##### identity/migration/**instance-id**
+*NOT IMPLEMENTED*
+
+Use the specified instead of creating new identity instance in auth server. Put this only if you have already created an instance.
+
+## Unsorted material - WIP
+
+#### Restcomm REST API
+
+What changes in the Restcom REST API. New endpoints, methods and modification of old ones.
 [...]
+
+#### RVD identity configuration
+
+How is RVD configured to work with keycloak. Use of restcomm configuration  [...]
+
+#### Bootstrapping
+
+What happens when a new Restcomm/SSO instance starts up and how it ends up secured. Description of the workflow of two options available and request for comments [...].
+
+#### Keycloak adapter deployments
+
+What is a keycloak adapter deployment and what it means in terms of flexibility for Restcomm [...].
