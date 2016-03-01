@@ -140,17 +140,6 @@ The following aspects are still under thought and any feedback appreciated:
 
 When a restcomm instance is registered with an Authorization Server existing Restcomm accounts are migrated.
 
-#### Identity Proxy
-
-Restcomm does not access keycloak REST API directly. Instead a middleman was employed to do the dirty work and add a level of abstraction and flexibility. That's the Identity Proxy, a required part of the SSO extension. It's mission to offer an easy to use rest API for Restcomm to work with.
-
-Technically, Identity Proxy is a REST web application installed inside keycloak. Thoughts have been made to add a UI to it and move additinal operations there.
-
-**Operations**
-
-* Instance registration
-* User creation / removal
-
 ### Implementation
 
 #### New hybrid security model
@@ -173,6 +162,7 @@ Access control is done programmatically at the application level. No hidden Requ
 #### Utility classes
 
 [...]
+
 
 ### Configuration
 
