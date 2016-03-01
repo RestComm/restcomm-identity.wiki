@@ -84,9 +84,9 @@ eFNYZdBo9cA_ahidv9iE","not-before-policy":1443621076,"session
 -state":"4a2ca158-7b31-4487-9499-ca02e616d221"}
 </pre>
 
-Note the access_token size. It's 1274 characters long.
+Note the *access token* size. It's 1274 characters long.
 
-Here is what the decoded access token in its plaintext form:
+Here is the decoded *access token* in its plaintext form:
 
 <pre>
 {
@@ -199,7 +199,7 @@ Here is the account information returned as a response:
 }
 </pre>
 
-When user clicks on *Numbers* AdminUI will make the following  to Restcomm:
+**4.** When user clicks on *Numbers*, AdminUI will make the following  to Restcomm:
 
 <pre>
 GET
