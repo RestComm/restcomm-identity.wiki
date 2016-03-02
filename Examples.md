@@ -1,8 +1,8 @@
 ### Examples
 
-#### Tracing requests for Number retrieval in Admin UI
+#### Tracing Incoming Phone Number retrieval in Admin UI
 
-Here is a breakdown of a use case where a user logs into AdminUI and navigates to *Numbers* in order to check what incoming phone numbers he has. Most requests between the user's browser, Restcomm and Keycloak are described.
+Here is a breakdown of a use case where a user logs into AdminUI and navigates to *Numbers*. Most requests between the user's browser, Restcomm and Keycloak are described.
 
 **1**. User tries to access AdminUI and is redirected to Keycloak login screen. He provides his credentials and redirected back to AdminUI, this time with an authorization code. Here is the last redirecting request:
 
