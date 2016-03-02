@@ -1,4 +1,3 @@
-### Examples
 
 #### Tracing Incoming Phone Number retrieval in Admin UI
 
@@ -86,57 +85,7 @@ eFNYZdBo9cA_ahidv9iE","not-before-policy":1443621076,"session
 
 Note the *access token* size. It's 1274 characters long.
 
-Here is the decoded *access token* in its plaintext form:
-
-<pre>
-{
-  "jti": "69d09ee9-c6f3-421a-bc70-4c3b10215bcb",
-  "exp": 1456852549,
-  "nbf": 0,
-  "iat": 1456848949,
-  "iss": "https://identity.restcomm.com/auth/realms/restcomm",
-  "aud": "69f82e68-restcomm-ui",
-  "sub": "3b79617d-13c9-4269-873e-bae6a2e376b9",
-  "typ": "Bearer",
-  "azp": "69f82e68-restcomm-ui",
-  "session_state": "4a2ca158-7b31-4487-9499-ca02e616d221",
-  "client_session": "8ea416e2-d089-43c6-9e75-326581b4d198",
-  "allowed-origins": [
-    "http://192.168.1.39:8080"
-  ],
-  "resource_access": {
-    "69f82e68-restcomm-rest": {
-      "roles": [
-        "Developer"
-      ]
-    },
-    "69f82e68-restcomm-rvd": {
-      "roles": [
-        "Developer"
-      ]
-    },
-    "account": {
-      "roles": [
-        "view-profile",
-        "manage-account"
-      ]
-    },
-    "69f82e68-restcomm-ui": {
-      "roles": [
-        "Developer"
-      ]
-    },
-    "69f82e68-restcomm-rvd-ui": {
-      "roles": [
-        "Developer"
-      ]
-    }
-  },
-  "name": "Orestis Tsakiridis ",
-  "preferred_username": "orestis.tsakiridis@telestax.com",
-  "given_name": "Orestis Tsakiridis"
-}
-</pre>
+Read more on access tokens here: [Access-Token]
 
 **3**. Now that the access token is issued, it can be used to authorize any request to Restcomm or other Clients. It will be added as an Authorization HTTP header. Here is the request sent to Restcomm to retrieve account information for user orestis.tsakiridis@telestax.com:
 
