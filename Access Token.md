@@ -4,6 +4,7 @@ More on JWT Tokens: https://en.wikipedia.org/wiki/JSON_Web_Token
 
 Here is an example token in raw format:
 
+<code>
 eyJhbGciOiJSUzI1NiJ9.eyJqdGkiOiI2OWQwOWVlOS1
 jNmYzLTQyMWEtYmM3MC00YzNiMTAyMTViY2IiLCJleHAiOjE0NTY4NTI1NDks
 Im5iZiI6MCwiaWF0IjoxNDU2ODQ4OTQ5LCJpc3MiOiJodHRwczovL2lkZW50a
@@ -26,6 +27,7 @@ aXMgVHNha2lyaWRpcyJ9.lKQ-MZZ_tBIpTvUpR0F3vNmrQGOBdgQn6mFBL621
 xeH3ugEsn7ah_8cqGUEZoMpjsIOhFTOMaH_jbnDMv6HO3mk2on0VemjHp_NSO
 UH4URmMBL1WJnzFqV1WLDBlMuSgVbpnxydiuRPPTsFoak8VMbmJdljtbhr4pX
 Z9mMEU2h0
+</code>
 
 Here is the same token in decoded form:
 
@@ -85,15 +87,15 @@ Important points to note here:
 
 ##### Application level roles
 
-*resource_access* is a term used to refer to application-level roles. A user can also have realm-level roles though such kind of roles are not usedin current Restcomm/SSO implementation.
+*resource_access* is a term used to refer to application-level roles. A user can also have realm-level roles though such kind of roles are not used in current Restcomm/SSO implementation.
 
 Having application-level roles offers the flexibility to selectively allow a user to access a specific application on a restcomm instance as *Role A* and another application on another instance as *Role B*.
 
 ##### Token size considerations
 
-If the same user is invited to access another restcomm instance additional entries will be added to *resource_access* that will indicate access roles for restcomm application in the new instance.
+If the same user is invited to access another restcomm instance additional entries will be added to *resource_access*. These entries will indicate additional access roles for restcomm applications in the new instance.
 
-For example, if the instance id of the new instance is yyyyyyy the following entries will be added to the token:
+For example, if the Identity Instance ID of the new instance is yyyyyyy the following entries will be added to the token:
 
 > &nbsp;&nbsp;  "<strong>yyyyyyyy</strong>-restcomm-rest": {<br>
   &nbsp;&nbsp;&nbsp;    "roles": [<br>
@@ -116,7 +118,7 @@ For example, if the instance id of the new instance is yyyyyyy the following ent
   &nbsp;&nbsp;    ]<br>
   &nbsp;  }<br>
 
-  The token can grow quite large if a user start getting access to several individual instances. That's
+  The token can grow quite large if a user is granted access to several individual instances.
 
   ##### Alternatives
 
