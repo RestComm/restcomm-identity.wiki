@@ -5,28 +5,7 @@ More on JWT Tokens: https://en.wikipedia.org/wiki/JSON_Web_Token
 Here is an example token in raw format:
 
 <code>
-eyJhbGciOiJSUzI1NiJ9.eyJqdGkiOiI2OWQwOWVlOS1
-jNmYzLTQyMWEtYmM3MC00YzNiMTAyMTViY2IiLCJleHAiOjE0NTY4NTI1NDks
-Im5iZiI6MCwiaWF0IjoxNDU2ODQ4OTQ5LCJpc3MiOiJodHRwczovL2lkZW50a
-XR5LnJlc3Rjb21tLmNvbS9hdXRoL3JlYWxtcy9yZXN0Y29tbSIsImF1ZCI6Ij
-Y5ZjgyZTY4LXJlc3Rjb21tLXVpIiwic3ViIjoiM2I3OTYxN2QtMTNjOS00MjY
-5LTg3M2UtYmFlNmEyZTM3NmI5IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoiNjlm
-ODJlNjgtcmVzdGNvbW0tdWkiLCJzZXNzaW9uX3N0YXRlIjoiNGEyY2ExNTgtN
-2IzMS00NDg3LTk0OTktY2EwMmU2MTZkMjIxIiwiY2xpZW50X3Nlc3Npb24iOi
-I4ZWE0MTZlMi1kMDg5LTQzYzYtOWU3NS0zMjY1ODFiNGQxOTgiLCJhbGxvd2V
-kLW9yaWdpbnMiOlsiaHR0cDovLzE5Mi4xNjguMS4zOTo4MDgwIl0sInJlc291
-cmNlX2FjY2VzcyI6eyI2OWY4MmU2OC1yZXN0Y29tbS1yZXN0Ijp7InJvbGVzI
-jpbIkRldmVsb3BlciJdfSwiNjlmODJlNjgtcmVzdGNvbW0tcnZkIjp7InJvbG
-VzIjpbIkRldmVsb3BlciJdfSwiYWNjb3VudCI6eyJyb2xlcyI6WyJ2aWV3LXB
-yb2ZpbGUiLCJtYW5hZ2UtYWNjb3VudCJdfSwiNjlmODJlNjgtcmVzdGNvbW0t
-dWkiOnsicm9sZXMiOlsiRGV2ZWxvcGVyIl19LCI2OWY4MmU2OC1yZXN0Y29tb
-S1ydmQtdWkiOnsicm9sZXMiOlsiRGV2ZWxvcGVyIl19fSwibmFtZSI6Ik9yZX
-N0aXMgVHNha2lyaWRpcyAiLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJvcmVzdGl
-zLnRzYWtpcmlkaXNAdGVsZXN0YXguY29tIiwiZ2l2ZW5fbmFtZSI6Ik9yZXN0
-aXMgVHNha2lyaWRpcyJ9.lKQ-MZZ_tBIpTvUpR0F3vNmrQGOBdgQn6mFBL621
-xeH3ugEsn7ah_8cqGUEZoMpjsIOhFTOMaH_jbnDMv6HO3mk2on0VemjHp_NSO
-UH4URmMBL1WJnzFqV1WLDBlMuSgVbpnxydiuRPPTsFoak8VMbmJdljtbhr4pX
-Z9mMEU2h0
+eyJhbGciOiJSUzI1NiJ9.eyJqdGkiOiI2OWQwOWVlOS1jNmYzLTQyMWEtYmM3MC00YzNiMTAyMTViY2IiLCJleHAiOjE0NTY4NTI1NDksIm5iZiI6MCwiaWF0IjoxNDU2ODQ4OTQ5LCJpc3MiOiJodHRwczovL2lkZW50aXR5LnJlc3Rjb21tLmNvbS9hdXRoL3JlYWxtcy9yZXN0Y29tbSIsImF1ZCI6IjY5ZjgyZTY4LXJlc3Rjb21tLXVpIiwic3ViIjoiM2I3OTYxN2QtMTNjOS00MjY5LTg3M2UtYmFlNmEyZTM3NmI5IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoiNjlmODJlNjgtcmVzdGNvbW0tdWkiLCJzZXNzaW9uX3N0YXRlIjoiNGEyY2ExNTgtN2IzMS00NDg3LTk0OTktY2EwMmU2MTZkMjIxIiwiY2xpZW50X3Nlc3Npb24iOiI4ZWE0MTZlMi1kMDg5LTQzYzYtOWU3NS0zMjY1ODFiNGQxOTgiLCJhbGxvd2VkLW9yaWdpbnMiOlsiaHR0cDovLzE5Mi4xNjguMS4zOTo4MDgwIl0sInJlc291cmNlX2FjY2VzcyI6eyI2OWY4MmU2OC1yZXN0Y29tbS1yZXN0Ijp7InJvbGVzIjpbIkRldmVsb3BlciJdfSwiNjlmODJlNjgtcmVzdGNvbW0tcnZkIjp7InJvbGVzIjpbIkRldmVsb3BlciJdfSwiYWNjb3VudCI6eyJyb2xlcyI6WyJ2aWV3LXByb2ZpbGUiLCJtYW5hZ2UtYWNjb3VudCJdfSwiNjlmODJlNjgtcmVzdGNvbW0tdWkiOnsicm9sZXMiOlsiRGV2ZWxvcGVyIl19LCI2OWY4MmU2OC1yZXN0Y29tbS1ydmQtdWkiOnsicm9sZXMiOlsiRGV2ZWxvcGVyIl19fSwibmFtZSI6Ik9yZXN0aXMgVHNha2lyaWRpcyAiLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJvcmVzdGlzLnRzYWtpcmlkaXNAdGVsZXN0YXguY29tIiwiZ2l2ZW5fbmFtZSI6Ik9yZXN0aXMgVHNha2lyaWRpcyJ9.lKQ-MZZ_tBIpTvUpR0F3vNmrQGOBdgQn6mFBL621xeH3ugEsn7ah_8cqGUEZoMpjsIOhFTOMaH_jbnDMv6HO3mk2on0VemjHp_NSOUH4URmMBL1WJnzFqV1WLDBlMuSgVbpnxydiuRPPTsFoak8VMbmJdljtbhr4pXZ9mMEU2h0
 </code>
 
 Here is the same token in decoded form:
@@ -87,15 +66,15 @@ Important points to note here:
 
 ##### Application level roles
 
-*resource_access* is a term used to refer to application-level roles. A user can also have realm-level roles though such kind of roles are not used in current Restcomm/SSO implementation.
+*resource_access* (property) is a term used to refer to application-level roles. A user can also have realm-level roles though such kind of roles are not used in current Restcomm/SSO implementation.
 
 Having application-level roles offers the flexibility to selectively allow a user to access a specific application on a restcomm instance as *Role A* and another application on another instance as *Role B*.
 
 ##### Token size considerations
 
-If the same user is invited to access another restcomm instance additional entries will be added to *resource_access*. These entries will indicate additional access roles for restcomm applications in the new instance.
+If the same user is invited to access another restcomm instance additional entries will be added to *resource_access*. These entries will contain additional roles granting access to restcomm applications in the new instance.
 
-For example, if the Identity Instance ID of the new instance is yyyyyyy the following entries will be added to the token:
+For example, if the Identity Instance ID of the new instance is **yyyyyyy** the following entries will be added to the token:
 
 > &nbsp;&nbsp;  "<strong>yyyyyyyy</strong>-restcomm-rest": {<br>
   &nbsp;&nbsp;&nbsp;    "roles": [<br>
