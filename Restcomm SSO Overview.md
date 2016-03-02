@@ -1,6 +1,4 @@
-# Restcomm SSO Overview
-
-*Restcomm SSO* is the term we use for the *Restcomm Oauth extension and the integration with Keycloak authorization server*. It's not 100 % accurate it saves a lot of time while typing or speaking :-).
+*Restcomm SSO* is the term we use for the *Restcomm Oauth extension and the integration with Keycloak authorization server*. It's not 100 % accurate but it saves a lot of time while typing or speaking :-).
 
 ### What is keycloak  ?
 
@@ -29,6 +27,10 @@ Realm is a namespace for users, roles and clients. Keycloak can contain many rea
 *In that sense, if we want to have a single unique scope of usernames/emails we should store them all in a single realm. Single scope is required if we can't to start adding value around the identity notion. The model follows google services: a single account can potentially access any google application or service provided it's granted access to that.*
 
 In practice keeping it all in a single realm allows constructs like "login once, access everywhere: company1.restcomm.com, apps.restcomm.com, cloud.restcomm.com, organizations.restcomm.com".
+
+Here is how a retscomm instance registered with a Keycloak server looks like:
+
+[[images/sso_overview.png]]
 
 #### How are REST applications secured ?
 
