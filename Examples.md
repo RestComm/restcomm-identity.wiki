@@ -86,6 +86,9 @@ eFNYZdBo9cA_ahidv9iE","not-before-policy":1443621076,"session
 Note the *access token* size. It's 1274 characters long.
 
 Read more on access tokens here: [Access-Token]
+1. [[Access-Token]]
+2. [[Access Token]]
+3. [Access Token]
 
 **3**. Now that the access token is issued, it can be used to authorize any request to Restcomm or other Clients. It will be added as an Authorization HTTP header. Here is the request sent to Restcomm to retrieve account information for user orestis.tsakiridis@telestax.com:
 
