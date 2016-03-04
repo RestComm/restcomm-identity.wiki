@@ -86,8 +86,6 @@ As already noted, the use of a proxy application was preferred. The application 
 
 Working with the Admin REST API to create and further modify Clients add roles etc. will require the use of powerful roles like *manage-realm* and *
 
-Here is a trace of all request involved for an instance registration:
-
 ## Operations and API
 
 Identity Proxy deals with *identity instances* and *users*. The following operations are currently supported:
